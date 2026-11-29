@@ -1,0 +1,6 @@
+node_modules/
+books.sqlite
+books.sqlite-*
+/reylo/.cache/
+/.wrangler/
+/dist/

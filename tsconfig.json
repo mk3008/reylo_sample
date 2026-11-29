@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "strict": true,
+    "types": ["node"]
+  },
+  "contentMappers": [{ "package": "reylo" }],
+  "include": ["main.ts", "insert-rollback.ts", "find-books-with.ts", "cloudflare/worker.ts"]
+}

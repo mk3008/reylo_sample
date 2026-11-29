@@ -1,0 +1,29 @@
+{
+  "name": "reylo-sample",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node setup.mjs",
+    "typecheck": "tsc --noEmit --runExternalCode",
+    "start": "node --import reylo/register main.ts",
+    "demo:insert": "node --import reylo/register insert-rollback.ts",
+    "demo:with": "node --import reylo/register find-books-with.ts",
+    "d1:setup": "wrangler d1 migrations apply DB --local",
+    "d1:build": "npm run setup && vite build",
+    "d1:preview": "vite preview --host 127.0.0.1 --strictPort"
+  },
+  "dependencies": {
+    "reylo": "0.9.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.70.2",
+    "@cloudflare/workers-types": "5.20261129.1",
+    "@types/node": "24.19.4",
+    "typescript": "7.1.0-dev.20261128.1",
+    "vite": "8.4.0",
+    "wrangler": "4.169.0"
+  }
+}

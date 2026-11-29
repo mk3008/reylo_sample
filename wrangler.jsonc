@@ -1,0 +1,13 @@
+{
+  "name": "reylo-books-d1",
+  "main": "./cloudflare/worker.ts",
+  "compatibility_date": "2025-09-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "reylo-books-d1",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "./cloudflare/migrations"
+    }
+  ]
+}
