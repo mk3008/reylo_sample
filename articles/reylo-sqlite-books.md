@@ -61,7 +61,7 @@ sqlcのようにコンパイルもしていません。
 
 ここでSQLの1行目を `SELECT id || ' ' || title AS book_title` に変えてみます。上がSQL、真ん中がTypeScript、下がコンソールです。
 
-![SQLを編集するとTypeScriptのエラーと補完候補が変わり、再実行で出力も変わる](https://raw.githubusercontent.com/mk3008/reylo_sample/a5d97fae5571e3790018c64ef66111f83b2bc40b/images/reylo-live-type-inference.gif)
+![SQLを編集するとTypeScriptのエラーと補完候補が変わり、再実行で出力も変わる](https://raw.githubusercontent.com/mk3008/reylo_sample/ecd04bf734782104b41de76d1bbf4bfaa53159fb/images/reylo-live-type-inference.gif)
 
 まだTypeScriptは触っていません。SQLを変えたところで、`book?.title` に赤線が出ます。
 
@@ -75,7 +75,7 @@ sqlcのようにコンパイルもしていません。
 
 では、`runSync()` はなぜ1件だと分かるのでしょうか。
 
-`WHERE id = :id` は主キーで探すので、見つかっても1件です。`WHERE title LIKE :book` に変えると、複数件に当たる可能性があります。呼び出すメソッドは同じ `runSync()` のままですが、戻り値は配列になります。 [件数が変わるGIF](https://github.com/mk3008/reylo_sample/blob/main/images/reylo-like-cardinality.gif) · [SQLiteでの件数推論](https://reylo.dev/docs/sqlite#cardinality)
+`WHERE id = :id` は主キーで探すので、見つかっても1件です。`WHERE title LIKE :book` に変えると、複数件に当たる可能性があります。呼び出すメソッドは同じ `runSync()` のままですが、戻り値は配列になります。 [件数が変わるGIF](https://raw.githubusercontent.com/mk3008/reylo_sample/ecd04bf734782104b41de76d1bbf4bfaa53159fb/images/reylo-like-cardinality.gif) · [SQLiteでの件数推論](https://reylo.dev/docs/sqlite#cardinality)
 
 ## 登録とロールバック
 
