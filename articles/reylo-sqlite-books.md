@@ -16,12 +16,16 @@ https://x.com/colinhacks/status/2113145042454134986
 
 ### 話さないこと
 
-
 ReyloはTypeScript 7.1（11/29時点でBeta）、とりわけ、Content Mapperとの関係性が深いのですが、本記事では省略いたします。
 
-## 新しい開発体験
+### 本記事で使用したソースコード
 
  [サンプルとセットアップ手順](https://github.com/mk3008/reylo_sample)
+
+DB環境はSQliteで、以下のテーブル定義を使用しています。
+
+
+## 新しい開発体験
 
 まずSQLを書きます。テーブルは `books` だけ。IDで本を1冊取ってくるだけのSQLです。
 
@@ -42,7 +46,12 @@ const book = findBook.runSync(db, { id: 1 });
 console.log(book?.title);
 ```
 
-`book` の型は `{ title: string } | null` です。どこにも `Book` 型を書いていません。
+これで動きます。スキーマモデル、データモデルは一切定義していません。
+
+であるにもかかわらず、`book` の型は `{ title: string } | null` です。`any`ではありません。
+
+sqlcのようにコンパイルもしていません。
+
 
 - **スキーマモデルレス**。テーブル定義をアプリ側のモデルに書き写さない。
 - **データモデルレス**。クエリの引数や戻り値の型を手書きしない。
