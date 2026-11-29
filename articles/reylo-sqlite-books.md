@@ -8,15 +8,20 @@ published: false
 
 ## はじめに
 
-10月下旬、Zodの作者のColin McDonnellが、`.sql` ファイルから型を推論できたとXに投稿しました。「ORMs are toast」。随分思い切ったことを言うな、と思いました。 [Xの投稿](https://x.com/colinhacks/status/2113145042454134986)
+10月下旬、Zodの作者のColin McDonnellが、`.sql` ファイルから型を推論できたとXに投稿しました。
 
-SQLを直接書いて、型チェックも補完も効くなら、私がORMに任せていた仕事はどれくらい残るのでしょうか。
+https://x.com/colinhacks/status/2113145042454134986
 
-まずはSQLiteで本を1冊取ってきます。
+なにやら凄そうな話なので、纏めてみます。
 
-この記事ではTypeScript 7.1そのものやContent Mapperの仕組みは解説しません。`.sql` の直接importにはTypeScript 7.1が必要です。撮影ではプレビュー版とVS CodeのTypeScript Native Preview拡張を使いました。 [サンプルとセットアップ手順](https://github.com/mk3008/reylo_sample)
+### 話さないこと
+
+
+ReyloはTypeScript 7.1（11/29時点でBeta）、とりわけ、Content Mapperとの関係性が深いのですが、本記事では省略いたします。
 
 ## 新しい開発体験
+
+ [サンプルとセットアップ手順](https://github.com/mk3008/reylo_sample)
 
 まずSQLを書きます。テーブルは `books` だけ。IDで本を1冊取ってくるだけのSQLです。
 
